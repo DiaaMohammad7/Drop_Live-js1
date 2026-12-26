@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DropLive · Shared gallery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav>
+<strong><i class="logo"></i>DropLive</strong>
+<span id="online" role="status">Connecting…</span>
+<button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+<button class="primary" id="add">＋ Upload</button>
+</nav></header>
+<main>
+<section id="drop">
+<div class="art" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="pitch"><h1>Drop your images here</h1>
+<p>Drag & drop or <button id="browse">browse files</button> to share with everyone.</p>
+<small>JPG, PNG or WebP · Up to 5 MB per image</small></div>
+</section>
+<section>
+<div class="heading"><h2>Live gallery</h2><span id="count"></span>
+<label class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search images" aria-label="Search titles and descriptions"></label>
+<select id="sort" aria-label="Sort images"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select>
+<button id="saved" title="Favorites on this device" aria-label="Show favorites on this device" aria-pressed="false" data-icon="heart"></button>
+</div>
+<p id="info" role="status">Loading images…</p>
+<button id="retry" hidden>Try again</button>
+<div id="gallery"></div>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+<form id="form">
+<div class="line"><h2 id="heading">Share an image</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<label class="preview"><img id="preview" alt="" hidden><span id="choose">Choose image</span>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose image"></label>
+<small>JPG, PNG or WebP · Up to 5 MB</small>
+<label>Title<input id="title" maxlength="120" required placeholder="Give your image a title" dir="auto"></label>
+<label>Description<textarea id="description" rows="3" maxlength="1000" required placeholder="Add a short description" dir="auto"></textarea></label>
+<progress id="progress" max="100" hidden></progress><div class="feedback" role="status"></div>
+<button class="primary" id="save">Upload image</button>
+</form>
+</dialog>
+<dialog id="viewer" aria-labelledby="caption">
+<div class="line"><h2 id="caption" dir="auto"></h2><button class="close" aria-label="Close">×</button></div>
+<img id="full" alt=""><p id="details" dir="auto"></p><blockquote id="quote"></blockquote>
+<div class="line actions"><button id="copy">Copy link</button><button id="download">Download</button><button id="edit">Edit</button><button class="danger" id="remove">Delete</button></div>
+<div class="feedback" role="status"></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="warning">
+<h2 id="warning">Delete image?</h2><p id="question"></p>
+<div class="line"><button class="close">Cancel</button><button class="danger" id="erase">Delete for everyone</button></div>
+<div class="feedback" role="status"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body></html>
